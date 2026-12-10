@@ -1,0 +1,1687 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>平假名 50 音互動練習、手寫描紅與六大遊戲</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4f7f5;
+      --surface: #ffffff;
+      --primary: #1d4ed8;
+      --primary-light: #eff6ff;
+      --accent: #15803d;
+      --accent-light: #f0fdf4;
+      --danger: #b91c1c;
+      --danger-light: #fef2f2;
+      --gold: #b45309;
+      --gold-light: #fffbeb;
+      --text: #111827;
+      --muted: #4b5563;
+      --border: #cbd5e1;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Noto Sans TC', 'Noto Sans JP', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      font-size: 26px; /* 全域基礎字體 26px，確保無任何小於 25px 的文字 */
+      line-height: 1.45;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px 14px 64px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 980px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    header {
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 38px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      color: var(--text);
+    }
+
+    /* 語音設定列 */
+    .voice-bar {
+      background: var(--surface);
+      border: 3px solid var(--border);
+      border-radius: 18px;
+      padding: 14px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .voice-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    select, button {
+      font-family: inherit;
+      font-size: 25px;
+      font-weight: 700;
+    }
+
+    select {
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 3px solid var(--border);
+      background: #ffffff;
+      color: var(--text);
+      max-width: 380px;
+      cursor: pointer;
+    }
+
+    /* 七大互動功能導覽列 */
+    .mode-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .mode-btn {
+      padding: 15px 10px;
+      border: 3px solid var(--border);
+      border-radius: 16px;
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-weight: 900;
+    }
+
+    .mode-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(29, 78, 216, 0.25);
+    }
+
+    /* 50音分類分頁 */
+    .cat-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .cat-btn {
+      padding: 13px 10px;
+      border: 3px solid var(--border);
+      border-radius: 14px;
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      font-weight: 900;
+    }
+
+    .cat-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    /* 通用功能面板 */
+    .panel {
+      background: var(--surface);
+      border: 3px solid var(--border);
+      border-radius: 24px;
+      padding: 24px;
+      display: none;
+      flex-direction: column;
+      gap: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .panel.active {
+      display: flex;
+    }
+
+    .status-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-weight: 900;
+      padding-bottom: 12px;
+      border-bottom: 2px solid #e2e8f0;
+    }
+
+    .pill-btn {
+      padding: 10px 18px;
+      border-radius: 14px;
+      border: 3px solid var(--primary);
+      background: #ffffff;
+      color: var(--primary);
+      cursor: pointer;
+      font-weight: 900;
+    }
+
+    .pill-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .pill-btn.danger-outline {
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .row-3 {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr 1fr;
+      gap: 12px;
+    }
+
+    .big-action {
+      padding: 18px 14px;
+      border-radius: 16px;
+      border: 3px solid transparent;
+      font-size: 27px;
+      font-weight: 900;
+      cursor: pointer;
+      transition: transform 0.08s ease;
+    }
+
+    .big-action:active {
+      transform: scale(0.98);
+    }
+
+    .btn-no {
+      background: var(--danger-light);
+      color: var(--danger);
+      border-color: var(--danger);
+    }
+
+    .btn-ok {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-neutral {
+      background: #f8fafc;
+      border-color: var(--border);
+      color: var(--text);
+    }
+
+    .btn-primary {
+      background: var(--primary-light);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* ==================== 1. 3D 翻卡練習 ==================== */
+    .card-scene {
+      width: 100%;
+      height: 370px;
+      perspective: 1200px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+
+    .card-scene.is-flipped .card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .card-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      background: #ffffff;
+      border: 4px solid var(--primary);
+      border-radius: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+    }
+
+    .card-back {
+      transform: rotateY(180deg);
+      background: var(--primary-light);
+      border-color: var(--accent);
+    }
+
+    .kana-huge {
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 165px;
+      font-weight: 900;
+      line-height: 1.1;
+      color: var(--text);
+    }
+
+    .kana-huge.yoon {
+      font-size: 135px;
+    }
+
+    .romaji-huge {
+      font-size: 115px;
+      font-weight: 900;
+      color: var(--primary);
+      line-height: 1.1;
+    }
+
+    /* ==================== 2. 手寫筆順描紅畫布 ==================== */
+    .write-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .stroke-guide-box {
+      background: var(--gold-light);
+      border: 3px solid #f59e0b;
+      border-radius: 16px;
+      padding: 14px 20px;
+      color: #78350f;
+      font-weight: 700;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .canvas-wrapper {
+      width: 100%;
+      max-width: 440px;
+      aspect-ratio: 1 / 1;
+      margin: 0 auto;
+      border: 4px solid var(--primary);
+      border-radius: 24px;
+      background: #ffffff;
+      overflow: hidden;
+      box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.05);
+      touch-action: none;
+    }
+
+    #writeCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: crosshair;
+      touch-action: none;
+    }
+
+    /* ==================== 3. 聽音辨字測驗 ==================== */
+    .quiz-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .quiz-opt {
+      padding: 28px 16px;
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 52px;
+      font-weight: 900;
+      border-radius: 18px;
+      border: 3px solid var(--border);
+      background: #ffffff;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .quiz-opt.correct {
+      background: var(--accent-light);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .quiz-opt.wrong {
+      background: var(--danger-light);
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    /* ==================== 4. 50音打地鼠 ==================== */
+    .mole-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .mole-hole {
+      height: 145px;
+      border-radius: 20px;
+      border: 3px solid var(--border);
+      background: #e2e8f0;
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 64px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .mole-hole.up {
+      background: var(--gold-light);
+      border-color: var(--gold);
+      color: var(--text);
+    }
+
+    /* ==================== 5. 假名羅馬配對 ==================== */
+    .match-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .match-card {
+      height: 125px;
+      border-radius: 16px;
+      border: 3px solid var(--primary);
+      background: var(--primary-light);
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 46px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .match-card.selected {
+      background: #fef08a;
+      border-color: var(--gold);
+    }
+
+    .match-card.matched {
+      background: var(--accent-light);
+      border-color: var(--accent);
+      color: var(--accent);
+      opacity: 0.65;
+      cursor: default;
+    }
+
+    /* ==================== 6. 50音大富翁 ==================== */
+    .board-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .board-cell {
+      padding: 16px 8px;
+      border-radius: 16px;
+      border: 3px solid var(--border);
+      background: #f8fafc;
+      text-align: center;
+      font-size: 26px;
+      font-weight: 900;
+      min-height: 98px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .board-cell.here {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      box-shadow: 0 0 0 3px var(--primary);
+    }
+
+    /* ==================== 7. 假名流星雨防衛戰 ==================== */
+    .sky-box {
+      position: relative;
+      width: 100%;
+      height: 380px;
+      background: radial-gradient(circle at 50% 20%, #1e293b 0%, #0f172a 100%);
+      border-radius: 20px;
+      overflow: hidden;
+      border: 4px solid #334155;
+    }
+
+    .defense-line {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 12px;
+      background: repeating-linear-gradient(45deg, #dc2626, #dc2626 16px, #fca5a5 16px, #fca5a5 32px);
+    }
+
+    .meteor {
+      position: absolute;
+      transform: translateX(-50%);
+      background: #fef08a;
+      color: #0f172a;
+      border: 4px solid #f59e0b;
+      border-radius: 999px;
+      padding: 10px 28px;
+      font-family: 'Noto Sans JP', sans-serif;
+      font-size: 54px;
+      font-weight: 900;
+      box-shadow: 0 0 24px rgba(250, 204, 21, 0.75);
+      cursor: pointer;
+    }
+
+    .cannon-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .cannon-btn {
+      padding: 18px 10px;
+      font-size: 34px;
+      font-weight: 900;
+      border-radius: 16px;
+      border: 3px solid var(--primary);
+      background: var(--primary-light);
+      color: var(--primary);
+      cursor: pointer;
+    }
+
+    .banner-msg {
+      padding: 14px 18px;
+      border-radius: 14px;
+      background: var(--accent-light);
+      border: 3px solid var(--accent);
+      color: var(--accent);
+      font-weight: 900;
+      text-align: center;
+      display: none;
+    }
+
+    .banner-msg.danger {
+      background: var(--danger-light);
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    /* 自訂確認對話框（取代 alert/confirm） */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #ffffff;
+      border: 4px solid var(--primary);
+      border-radius: 24px;
+      padding: 28px;
+      max-width: 540px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      text-align: center;
+    }
+
+    @media (max-width: 780px) {
+      .mode-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .match-grid, .cannon-row {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .kana-huge {
+        font-size: 135px;
+      }
+      .kana-huge.yoon {
+        font-size: 108px;
+      }
+      .romaji-huge {
+        font-size: 92px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>平假名 50 音互動練習、手寫描紅與六大遊戲</h1>
+    </header>
+
+    <!-- 模擬真人日語語音設定列 -->
+    <div class="voice-bar">
+      <div class="voice-group">
+        <span>🎙️ 日語語音：</span>
+        <select id="voiceSelect" aria-label="選擇日語語音"></select>
+      </div>
+      <div class="voice-group">
+        <button class="pill-btn active" id="speedNormal">正常 1.0x</button>
+        <button class="pill-btn" id="speedSlow">慢速 0.75x</button>
+      </div>
+    </div>
+
+    <!-- 七大互動功能導覽列 -->
+    <nav class="mode-grid" aria-label="功能模式選單">
+      <button class="mode-btn active" data-mode="flashcard">🃏 3D 翻卡練習</button>
+      <button class="mode-btn" data-mode="write">✍️ 手寫筆順描紅</button>
+      <button class="mode-btn" data-mode="quiz">🎧 聽音辨字測驗</button>
+      <button class="mode-btn" data-mode="mole">🐹 50音打地鼠</button>
+      <button class="mode-btn" data-mode="match">🧩 假名羅馬配對</button>
+      <button class="mode-btn" data-mode="monopoly">🎲 50音大富翁</button>
+      <button class="mode-btn" data-mode="meteor">☄️ 假名流星雨</button>
+    </nav>
+
+    <!-- 50音範圍分類選單 -->
+    <div class="cat-tabs" role="tablist">
+      <button class="cat-btn active" data-cat="seion">清音 (46)</button>
+      <button class="cat-btn" data-cat="dakuon">濁音・半濁音 (25)</button>
+      <button class="cat-btn" data-cat="yoon">拗音 (33)</button>
+    </div>
+
+    <!-- ==================== 1. 3D 翻卡練習 ==================== -->
+    <section class="panel active" id="panel-flashcard">
+      <div class="status-bar">
+        <span>本區已熟記：<strong id="fcStats" style="color:var(--accent);">0 / 46</strong></span>
+        <div style="display:flex; flex-wrap:wrap; gap:10px;">
+          <button class="pill-btn" id="fcOnlyUnfam">只練未熟記</button>
+          <button class="pill-btn" id="fcShuffle">隨機洗牌</button>
+          <button class="pill-btn danger-outline" id="fcResetBtn">重設紀錄</button>
+        </div>
+      </div>
+
+      <div class="banner-msg" id="fcBanner"></div>
+
+      <div class="card-scene" id="fcScene" role="button" tabindex="0" aria-label="點擊卡片發音並翻轉">
+        <div class="card-inner">
+          <div class="card-face">
+            <div style="position:absolute; top:18px; left:22px; right:22px; display:flex; justify-content:space-between; font-weight:900;">
+              <span id="fcIdx">1 / 46</span>
+              <span id="fcTag">❌ 未熟記</span>
+            </div>
+            <div class="kana-huge" id="fcKana">あ</div>
+            <div style="position:absolute; bottom:16px; color:var(--muted); font-weight:700;">🔊 點擊卡片發音並翻看羅馬音</div>
+          </div>
+          <div class="card-face card-back">
+            <div style="position:absolute; top:18px; left:22px; right:22px; display:flex; justify-content:space-between; font-weight:900;">
+              <span id="fcIdxBack">1 / 46</span>
+              <span id="fcTagBack">❌ 未熟記</span>
+            </div>
+            <div class="romaji-huge" id="fcRomaji">a</div>
+            <div style="font-family:'Noto Sans JP',sans-serif; font-size:50px; font-weight:900; color:var(--text); margin-top:6px;" id="fcKanaBack">あ</div>
+            <div style="font-size:25px; font-weight:700; color:var(--muted); margin-top:6px;" id="fcTipBack">3 畫・先橫再豎最後繞大圈</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row-2">
+        <button class="big-action btn-no" id="fcMarkNo">❌ 還不熟</button>
+        <button class="big-action btn-ok" id="fcMarkOk">⭕ 已熟記</button>
+      </div>
+
+      <div class="row-3">
+        <button class="big-action btn-neutral" id="fcPrev">◀ 上一張</button>
+        <button class="big-action btn-primary" id="fcSpeak">🔊 再聽一次</button>
+        <button class="big-action btn-neutral" id="fcNext">下一張 ▶</button>
+      </div>
+    </section>
+
+    <!-- ==================== 2. 手寫筆順描紅畫布 ==================== -->
+    <section class="panel" id="panel-write">
+      <div class="write-toolbar">
+        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+          <span>選擇假名：</span>
+          <select id="writeKanaSelect" aria-label="選擇要練習書寫的假名"></select>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="pill-btn active" id="toggleGuideBtn">👁️ 隱藏底字（默寫測試）</button>
+        </div>
+      </div>
+
+      <div class="stroke-guide-box">
+        <span>目前練習：<strong id="writeCurrentLabel" style="font-family:'Noto Sans JP',sans-serif; font-size:32px;">あ (a)</strong></span>
+        <span id="writeStrokeTip">筆畫要訣：共 3 畫，先橫再豎，最後從右繞大圈</span>
+      </div>
+
+      <div class="canvas-wrapper">
+        <canvas id="writeCanvas"></canvas>
+      </div>
+
+      <div class="row-2">
+        <button class="big-action btn-neutral" id="writeUndoBtn">↩️ 復原上一筆</button>
+        <button class="big-action btn-no" id="writeClearBtn">🗑️ 清除重寫</button>
+      </div>
+
+      <div class="row-3">
+        <button class="big-action btn-neutral" id="writePrevBtn">◀ 上一字</button>
+        <button class="big-action btn-primary" id="writeSpeakBtn">🔊 朗讀該字</button>
+        <button class="big-action btn-neutral" id="writeNextBtn">下一字 ▶</button>
+      </div>
+    </section>
+
+    <!-- ==================== 3. 聽音辨字測驗 ==================== -->
+    <section class="panel" id="panel-quiz">
+      <div class="status-bar">
+        <span>答對題數：<strong id="qzScore" style="color:var(--accent);">0</strong> 題</span>
+        <button class="pill-btn active" id="qzReplay">🔊 重聽題目發音</button>
+      </div>
+      <div style="text-align:center; font-weight:700;">請選出聽到的平假名（答錯會自動移出已熟記清單）：</div>
+      <div class="quiz-grid" id="qzOptions"></div>
+    </section>
+
+    <!-- ==================== 4. 50音打地鼠 ==================== -->
+    <section class="panel" id="panel-mole">
+      <div class="status-bar">
+        <span>剩餘：<strong id="mlTime">60</strong> 秒</span>
+        <span>目標音：<strong id="mlTarget" style="color:var(--primary); font-size:32px;">--</strong></span>
+        <span>得分：<strong id="mlScore" style="color:var(--accent);">0</strong></span>
+      </div>
+      <div class="banner-msg" id="mlBanner"></div>
+      <button class="big-action btn-ok" id="mlStart">▶ 開始 60 秒打地鼠</button>
+      <div class="mole-grid" id="mlGrid"></div>
+    </section>
+
+    <!-- ==================== 5. 假名羅馬配對 ==================== -->
+    <section class="panel" id="panel-match">
+      <div class="status-bar">
+        <span>已配對：<strong id="mtPairs" style="color:var(--accent);">0 / 6</strong> 組</span>
+        <button class="pill-btn active" id="mtReset">🔄 重新洗牌配對</button>
+      </div>
+      <div class="banner-msg" id="mtBanner">🎉 太棒了！全部 6 組都配對成功！</div>
+      <div class="match-grid" id="mtGrid"></div>
+    </section>
+
+    <!-- ==================== 6. 50音大富翁 ==================== -->
+    <section class="panel" id="panel-monopoly">
+      <div class="status-bar">
+        <span>目前位置：第 <strong id="mpPos">1</strong> 格</span>
+        <span>累積星星：<strong id="mpStars" style="color:var(--gold);">0</strong> ⭐</span>
+        <button class="big-action btn-ok" id="mpRoll" style="padding:12px 24px;">🎲 擲骰子前進</button>
+      </div>
+      <div class="banner-msg" id="mpBanner"></div>
+      <div class="board-grid" id="mpBoard"></div>
+      <div id="mpQuizBox" style="display:none; background:var(--primary-light); border:3px solid var(--primary); padding:20px; border-radius:18px;">
+        <div style="margin-bottom:14px; font-weight:900;" id="mpPrompt">請選出正確羅馬音：</div>
+        <div class="quiz-grid" id="mpChoices"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 7. 假名流星雨防衛戰 ==================== -->
+    <section class="panel" id="panel-meteor">
+      <div class="status-bar">
+        <span>防線愛心：<strong id="mtLives">❤️❤️❤️</strong></span>
+        <span>等級：<strong id="mtLevel">1</strong></span>
+        <span>分數：<strong id="mtScore" style="color:var(--accent);">0</strong></span>
+        <button class="pill-btn active" id="mtStart">▶ 開始防衛戰</button>
+      </div>
+      <div class="banner-msg danger" id="meteorBanner"></div>
+      <div class="sky-box" id="skyBox">
+        <div class="defense-line"></div>
+      </div>
+      <div class="cannon-row" id="cannonRow"></div>
+    </section>
+  </div>
+
+  <!-- 自訂重設確認對話框 -->
+  <div class="modal-backdrop" id="resetModal">
+    <div class="modal-card">
+      <div style="font-size:32px; font-weight:900;">確定要重設熟記紀錄嗎？</div>
+      <div style="color:var(--muted);">這將會清除所有分類的「已熟記」標記，讓全部假名重新開始練習。</div>
+      <div class="row-2">
+        <button class="big-action btn-neutral" id="cancelResetBtn">取消</button>
+        <button class="big-action btn-no" id="confirmResetBtn">確定重設</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ==========================================
+    // 1. 完整平假名 50 音字庫（含筆順提示）
+    // ==========================================
+    const DATA = {
+      seion: [
+        { k: 'あ', r: 'a', tip: '3 畫・先橫再豎，最後從右繞大圈' },
+        { k: 'い', r: 'i', tip: '2 畫・左豎帶勾，右邊短豎微彎' },
+        { k: 'う', r: 'u', tip: '2 畫・上方一點，下方向右圓弧撇下' },
+        { k: 'え', r: 'e', tip: '2 畫・上方一點，下方像 Z 字轉折平出' },
+        { k: 'お', r: 'o', tip: '3 畫・先橫後豎繞圈，右上加一點' },
+        { k: 'か', r: 'ka', tip: '3 畫・左邊「力」字形，右上加一點' },
+        { k: 'き', r: 'ki', tip: '4 畫・兩橫斜上，斜豎左下勾起（手寫體分開）' },
+        { k: 'く', r: 'ku', tip: '1 畫・像小於符號「＜」，一筆轉折' },
+        { k: 'け', r: 'ke', tip: '3 畫・左豎帶勾，右橫穿過後向左撇' },
+        { k: 'こ', r: 'ko', tip: '2 畫・上橫帶小勾，下橫圓弧收尾' },
+        { k: 'さ', r: 'sa', tip: '3 畫・一橫一斜豎，左下圓弧勾起（手寫體分開）' },
+        { k: 'し', r: 'shi', tip: '1 畫・像魚鉤「し」，直下向右圓轉上挑' },
+        { k: 'す', r: 'su', tip: '2 畫・先橫後豎，中間打小結再向左撇' },
+        { k: 'せ', r: 'se', tip: '3 畫・長橫穿過，右豎帶勾，左豎轉折平出' },
+        { k: 'そ', r: 'so', tip: '1 畫・一筆完成，Z 字折後接大圓弧' },
+        { k: 'た', r: 'ta', tip: '4 畫・左邊「十」字，右邊兩短橫圓弧' },
+        { k: 'ち', r: 'chi', tip: '2 畫・先橫再豎撇，向右繞出大圓弧' },
+        { k: 'つ', r: 'tsu', tip: '1 畫・向右上方平滑拱起再向左下收尾' },
+        { k: 'て', r: 'te', tip: '1 畫・先橫再向左下圓弧轉折' },
+        { k: 'と', r: 'to', tip: '2 畫・先斜短豎，第二筆圓弧包覆右下' },
+        { k: 'な', r: 'na', tip: '4 畫・左上十字，右上一點，下方打結收尾' },
+        { k: 'に', r: 'ni', tip: '3 畫・左豎微彎帶勾，右邊兩橫像「こ」' },
+        { k: 'ぬ', r: 'nu', tip: '2 畫・斜撇後大繞圈，結尾再打一個小圈' },
+        { k: 'ね', r: 'ne', tip: '2 畫・先直豎，第二筆 Z 字折後大繞圈打結' },
+        { k: 'の', r: 'no', tip: '1 畫・從中上左下撇，再順時針繞一大圈' },
+        { k: 'は', r: 'ha', tip: '3 畫・左豎帶勾，右橫穿過後向下打結' },
+        { k: 'ひ', r: 'hi', tip: '1 畫・橫向轉折向下繞 U 形再右上挑出' },
+        { k: 'ふ', r: 'fu', tip: '4 畫・中上點、中間彎勾、左右各一點' },
+        { k: 'へ', r: 'he', tip: '1 畫・像小山坡「へ」，先短上坡再長下坡' },
+        { k: 'ほ', r: 'ho', tip: '4 畫・左豎帶勾，右邊兩橫穿過後向下打結' },
+        { k: 'ま', r: 'ma', tip: '3 畫・兩橫平行，直豎穿過兩橫後打結' },
+        { k: 'み', r: 'mi', tip: '2 畫・像數字 2 繞小圈，最後一撇穿過' },
+        { k: 'む', r: 'mu', tip: '3 畫・先橫，直豎繞小圈上挑，右上加一點' },
+        { k: 'め', r: 'me', tip: '2 畫・斜撇後大繞圈，結尾不打結直接收筆' },
+        { k: 'も', r: 'mo', tip: '3 畫・先寫彎勾，再畫兩條平行橫線' },
+        { k: 'や', r: 'ya', tip: '3 畫・大圓弧橫折、右上點、最後長斜豎' },
+        { k: 'ゆ', r: 'yu', tip: '2 畫・直豎帶勾接大圈，最後一豎穿過' },
+        { k: 'よ', r: 'yo', tip: '2 畫・右短橫，直豎向下打結向右收尾' },
+        { k: 'ら', r: 'ra', tip: '2 畫・上方一點，下方直豎接大圓弧' },
+        { k: 'り', r: 'ri', tip: '2 畫・左短豎帶勾，右長豎向左下撇（手寫體分開）' },
+        { k: 'る', r: 'ru', tip: '1 畫・Z 字折後大繞圈，結尾打一個小圈' },
+        { k: 'れ', r: 're', tip: '2 畫・先直豎，第二筆折上後向右下長撇挑起' },
+        { k: 'ろ', r: 'ro', tip: '1 畫・像數字 3，結尾不打圈直接收筆' },
+        { k: 'わ', r: 'wa', tip: '2 畫・先直豎，第二筆 Z 字折後大圓弧向左收' },
+        { k: 'を', r: 'o (wo)', tip: '3 畫・橫、豎折向右、最後 C 字弧線穿過' },
+        { k: 'ん', r: 'n', tip: '1 畫・像草寫 h，斜撇上挑後向右下收尾' }
+      ],
+      dakuon: [
+        { k: 'が', r: 'ga', tip: 'か 加兩點濁音符號（右上角兩點）' },
+        { k: 'ぎ', r: 'gi', tip: 'き 加兩點濁音符號' },
+        { k: 'ぐ', r: 'gu', tip: 'く 加兩點濁音符號' },
+        { k: 'げ', r: 'ge', tip: 'け 加兩點濁音符號' },
+        { k: 'ご', r: 'go', tip: 'こ 加兩點濁音符號' },
+        { k: 'ざ', r: 'za', tip: 'さ 加兩點濁音符號' },
+        { k: 'じ', r: 'ji', tip: 'し 加兩點濁音符號' },
+        { k: 'ず', r: 'zu', tip: 'す 加兩點濁音符號' },
+        { k: 'ぜ', r: 'ze', tip: 'せ 加兩點濁音符號' },
+        { k: 'ぞ', r: 'zo', tip: 'そ 加兩點濁音符號' },
+        { k: 'だ', r: 'da', tip: 'た 加兩點濁音符號' },
+        { k: 'ぢ', r: 'ji (di)', tip: 'ち 加兩點濁音符號' },
+        { k: 'づ', r: 'zu (du)', tip: 'つ 加兩點濁音符號' },
+        { k: 'で', r: 'de', tip: 'て 加兩點濁音符號' },
+        { k: 'ど', r: 'do', tip: 'と 加兩點濁音符號' },
+        { k: 'ば', r: 'ba', tip: 'は 加兩點濁音符號' },
+        { k: 'び', r: 'bi', tip: 'ひ 加兩點濁音符號' },
+        { k: 'ぶ', r: 'bu', tip: 'ふ 加兩點濁音符號' },
+        { k: 'べ', r: 'be', tip: 'へ 加兩點濁音符號' },
+        { k: 'ぼ', r: 'bo', tip: 'ほ 加兩點濁音符號' },
+        { k: 'ぱ', r: 'pa', tip: 'は 加右上角小圓圈（半濁音）' },
+        { k: 'ぴ', r: 'pi', tip: 'ひ 加右上角小圓圈（半濁音）' },
+        { k: 'ぷ', r: 'pu', tip: 'ふ 加右上角小圓圈（半濁音）' },
+        { k: 'ぺ', r: 'pe', tip: 'へ 加右上角小圓圈（半濁音）' },
+        { k: 'ぽ', r: 'po', tip: 'ほ 加右上角小圓圈（半濁音）' }
+      ],
+      yoon: [
+        { k: 'きゃ', r: 'kya', tip: 'き ＋ 小寫 ゃ（連讀成一拍）' },
+        { k: 'きゅ', r: 'kyu', tip: 'き ＋ 小寫 ゅ（連讀成一拍）' },
+        { k: 'きょ', r: 'kyo', tip: 'き ＋ 小寫 ょ（連讀成一拍）' },
+        { k: 'しゃ', r: 'sha', tip: 'し ＋ 小寫 ゃ（連讀成一拍）' },
+        { k: 'しゅ', r: 'shu', tip: 'し ＋ 小寫 ゅ（連讀成一拍）' },
+        { k: 'しょ', r: 'sho', tip: 'し ＋ 小寫 ょ（連讀成一拍）' },
+        { k: 'ちゃ', r: 'cha', tip: 'ち ＋ 小寫 ゃ（連讀成一拍）' },
+        { k: 'ちゅ', r: 'chu', tip: 'ち ＋ 小寫 ゅ（連讀成一拍）' },
+        { k: 'ちょ', r: 'cho', tip: 'ち ＋ 小寫 ょ（連讀成一拍）' },
+        { k: 'にゃ', r: 'nya', tip: 'に ＋ 小寫 ゃ（連讀成一拍）' },
+        { k: 'にゅ', r: 'nyu', tip: 'に ＋ 小寫 ゅ（連讀成一拍）' },
+        { k: 'にょ', r: 'nyo', tip: 'に ＋ 小寫 ょ（連讀成一拍）' },
+        { k: 'ひゃ', r: 'hya', tip: 'ひ ＋ 小寫 ゃ（連讀成一拍）' },
+        { k: 'ひゅ', r: 'hyu', tip: 'ひ ＋ 小寫 ゅ（連讀成一拍）' },
+        { k: 'ひょ', r: 'hyo', tip: 'ひ ＋ 小寫 ょ（連讀成一拍）' },
+        { k: 'みゃ', r: 'mya', tip: 'み ＋ 小寫 ゃ（連讀成一拍）' },
+        { k: 'みゅ', r: 'myu', tip: 'み ＋ 小寫 ゅ（連讀成一拍）' },
+        { k: 'みょ', r: 'myo', tip: 'み ＋ 小寫 ょ（連讀成一拍）' },
+        { k: 'りゃ', r: 'rya', tip: 'り ＋ 小寫 ゃ（連讀成一拍）' },
+        { k: 'りゅ', r: 'ryu', tip: 'り ＋ 小寫 ゅ（連讀成一拍）' },
+        { k: 'りょ', r: 'ryo', tip: 'り ＋ 小寫 ょ（連讀成一拍）' },
+        { k: 'ぎゃ', r: 'gya', tip: 'ぎ ＋ 小寫 ゃ（連讀成一拍）' },
+        { k: 'ぎゅ', r: 'gyu', tip: 'ぎ ＋ 小寫 ゅ（連讀成一拍）' },
+        { k: 'ぎょ', r: 'gyo', tip: 'ぎ ＋ 小寫 ょ（連讀成一拍）' },
+        { k: 'じゃ', r: 'ja', tip: 'じ ＋ 小寫 ゃ（連讀成一拍）' },
+        { k: 'じゅ', r: 'ju', tip: 'じ ＋ 小寫 ゅ（連讀成一拍）' },
+        { k: 'じょ', r: 'jo', tip: 'じ ＋ 小寫 ょ（連讀成一拍）' },
+        { k: 'びゃ', r: 'bya', tip: 'び ＋ 小寫 ゃ（連讀成一拍）' },
+        { k: 'びゅ', r: 'byu', tip: 'び ＋ 小寫 ゅ（連讀成一拍）' },
+        { k: 'びょ', r: 'byo', tip: 'び ＋ 小寫 ょ（連讀成一拍）' },
+        { k: 'ぴゃ', r: 'pya', tip: 'ぴ ＋ 小寫 ゃ（連讀成一拍）' },
+        { k: 'ぴゅ', r: 'pyu', tip: 'ぴ ＋ 小寫 ゅ（連讀成一拍）' },
+        { k: 'ぴょ', r: 'pyo', tip: 'ぴ ＋ 小寫 ょ（連讀成一拍）' }
+      ]
+    };
+
+    const STORAGE_KEY = 'yoshimi_hiragana_mastered_v2';
+    const PRONOUNCE_MAP = {
+      'は': 'はっ',
+      'へ': 'へっ',
+      'を': 'お',
+      'ぢ': 'じ',
+      'づ': 'ず'
+    };
+
+    let mastered = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'));
+    let currentCat = 'seion';
+    let speechRate = 1.0;
+    let jaVoices = [];
+
+    function saveMastered() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify([...mastered]));
+    }
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    // ==========================================
+    // 2. 模擬真人日語語音引擎
+    // ==========================================
+    function loadVoices() {
+      if (!('speechSynthesis' in window)) return;
+      const all = window.speechSynthesis.getVoices();
+      jaVoices = all.filter(v => v.lang.toLowerCase().includes('ja'));
+
+      // 優先排序高擬真語音（Google 日本語 / Nanami / Keita / Kyoko / Otoya）
+      const priorityKeywords = ['Google', 'Nanami', 'Keita', 'Kyoko', 'Otoya', 'Natural', 'Online'];
+      jaVoices.sort((a, b) => {
+        const scoreA = priorityKeywords.findIndex(kw => a.name.includes(kw));
+        const scoreB = priorityKeywords.findIndex(kw => b.name.includes(kw));
+        return (scoreA === -1 ? 99 : scoreA) - (scoreB === -1 ? 99 : scoreB);
+      });
+
+      const sel = document.getElementById('voiceSelect');
+      const prevVal = sel.value;
+      sel.innerHTML = '';
+      if (jaVoices.length === 0) {
+        sel.innerHTML = '<option value="">系統預設日語語音</option>';
+        return;
+      }
+      jaVoices.forEach((v, idx) => {
+        const opt = document.createElement('option');
+        opt.value = idx;
+        opt.textContent = v.name;
+        sel.appendChild(opt);
+      });
+      if (prevVal && jaVoices[prevVal]) sel.value = prevVal;
+    }
+
+    if ('speechSynthesis' in window) {
+      loadVoices();
+      window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+
+    function speak(kana) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const textToRead = PRONOUNCE_MAP[kana] || kana;
+      const utter = new SpeechSynthesisUtterance(textToRead);
+      utter.lang = 'ja-JP';
+      utter.rate = speechRate;
+      const idx = document.getElementById('voiceSelect').value;
+      if (jaVoices[idx]) utter.voice = jaVoices[idx];
+      window.speechSynthesis.speak(utter);
+    }
+
+    document.getElementById('speedNormal').onclick = (e) => {
+      speechRate = 1.0;
+      e.target.classList.add('active');
+      document.getElementById('speedSlow').classList.remove('active');
+    };
+
+    document.getElementById('speedSlow').onclick = (e) => {
+      speechRate = 0.75;
+      e.target.classList.add('active');
+      document.getElementById('speedNormal').classList.remove('active');
+    };
+
+    // ==========================================
+    // 3. 模式與分類切換控制
+    // ==========================================
+    function stopAllGameTimers() {
+      clearInterval(mlTimer);
+      mlTimer = null;
+      clearInterval(meteorTimer);
+      meteorTimer = null;
+    }
+
+    document.querySelectorAll('.mode-btn').forEach(btn => {
+      btn.onclick = () => {
+        stopAllGameTimers();
+        document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        const mode = btn.dataset.mode;
+        document.getElementById(`panel-${mode}`).classList.add('active');
+
+        if (mode === 'flashcard') rebuildFc();
+        if (mode === 'write') {
+          populateWriteSelect();
+          resizeWriteCanvas();
+        }
+        if (mode === 'quiz') initQuiz();
+        if (mode === 'mole') resetMoleIdle();
+        if (mode === 'match') initMatch();
+        if (mode === 'monopoly') renderBoard();
+        if (mode === 'meteor') resetMeteorIdle();
+      };
+    });
+
+    document.querySelectorAll('.cat-btn').forEach(btn => {
+      btn.onclick = () => {
+        stopAllGameTimers();
+        document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentCat = btn.dataset.cat;
+        fcIdx = 0;
+        writeIdx = 0;
+        rebuildFc();
+        populateWriteSelect();
+        initQuiz();
+        resetMoleIdle();
+        initMatch();
+        resetMeteorIdle();
+      };
+    });
+
+    // ==========================================
+    // 4. 模式一：3D 翻卡練習
+    // ==========================================
+    let fcDeck = [...DATA.seion];
+    let fcIdx = 0;
+    let fcOnlyUnfam = false;
+
+    function rebuildFc() {
+      const base = DATA[currentCat];
+      const banner = document.getElementById('fcBanner');
+      banner.style.display = 'none';
+
+      if (fcOnlyUnfam) {
+        const unfamList = base.filter(x => !mastered.has(x.k));
+        if (unfamList.length === 0) {
+          fcOnlyUnfam = false;
+          document.getElementById('fcOnlyUnfam').classList.remove('active');
+          banner.textContent = '🎉 本區全部假名皆已熟記，已為您顯示全部卡片！';
+          banner.style.display = 'block';
+          fcDeck = [...base];
+        } else {
+          fcDeck = unfamList;
+        }
+      } else {
+        fcDeck = [...base];
+      }
+
+      if (fcIdx >= fcDeck.length) fcIdx = 0;
+      renderFc();
+    }
+
+    function renderFc() {
+      const base = DATA[currentCat];
+      const okCount = base.filter(x => mastered.has(x.k)).length;
+      document.getElementById('fcStats').textContent = `${okCount} / ${base.length}`;
+
+      const item = fcDeck[fcIdx];
+      const isOk = mastered.has(item.k);
+      const tagText = isOk ? '⭕ 已熟記' : '❌ 未熟記';
+
+      document.getElementById('fcScene').classList.remove('is-flipped');
+      const kanaEl = document.getElementById('fcKana');
+      kanaEl.textContent = item.k;
+      kanaEl.classList.toggle('yoon', item.k.length > 1);
+
+      document.getElementById('fcKanaBack').textContent = item.k;
+      document.getElementById('fcRomaji').textContent = item.r;
+      document.getElementById('fcTipBack').textContent = item.tip;
+
+      const idxLabel = `${fcIdx + 1} / ${fcDeck.length}`;
+      document.getElementById('fcIdx').textContent = idxLabel;
+      document.getElementById('fcIdxBack').textContent = idxLabel;
+      document.getElementById('fcTag').textContent = tagText;
+      document.getElementById('fcTagBack').textContent = tagText;
+    }
+
+    document.getElementById('fcScene').onclick = () => {
+      speak(fcDeck[fcIdx].k);
+      document.getElementById('fcScene').classList.toggle('is-flipped');
+    };
+
+    document.getElementById('fcSpeak').onclick = () => speak(fcDeck[fcIdx].k);
+    document.getElementById('fcNext').onclick = () => {
+      fcIdx = (fcIdx + 1) % fcDeck.length;
+      renderFc();
+    };
+    document.getElementById('fcPrev').onclick = () => {
+      fcIdx = (fcIdx - 1 + fcDeck.length) % fcDeck.length;
+      renderFc();
+    };
+    document.getElementById('fcMarkOk').onclick = () => {
+      mastered.add(fcDeck[fcIdx].k);
+      saveMastered();
+      if (fcOnlyUnfam) {
+        rebuildFc();
+      } else {
+        fcIdx = (fcIdx + 1) % fcDeck.length;
+        renderFc();
+      }
+    };
+    document.getElementById('fcMarkNo').onclick = () => {
+      mastered.delete(fcDeck[fcIdx].k);
+      saveMastered();
+      fcIdx = (fcIdx + 1) % fcDeck.length;
+      renderFc();
+    };
+    document.getElementById('fcShuffle').onclick = () => {
+      fcDeck = shuffle(fcDeck);
+      fcIdx = 0;
+      renderFc();
+    };
+    document.getElementById('fcOnlyUnfam').onclick = (e) => {
+      fcOnlyUnfam = !fcOnlyUnfam;
+      e.target.classList.toggle('active', fcOnlyUnfam);
+      fcIdx = 0;
+      rebuildFc();
+    };
+
+    // 自訂重設確認對話框
+    const resetModal = document.getElementById('resetModal');
+    document.getElementById('fcResetBtn').onclick = () => resetModal.classList.add('open');
+    document.getElementById('cancelResetBtn').onclick = () => resetModal.classList.remove('open');
+    document.getElementById('confirmResetBtn').onclick = () => {
+      mastered.clear();
+      saveMastered();
+      fcOnlyUnfam = false;
+      document.getElementById('fcOnlyUnfam').classList.remove('active');
+      fcIdx = 0;
+      rebuildFc();
+      resetModal.classList.remove('open');
+    };
+
+    // ==========================================
+    // 5. 模式二：手寫筆順描紅畫布
+    // ==========================================
+    const writeCanvas = document.getElementById('writeCanvas');
+    const writeCtx = writeCanvas.getContext('2d');
+    const writeSelect = document.getElementById('writeKanaSelect');
+    let writeIdx = 0;
+    let showGuideChar = true;
+    let strokesHistory = []; // Array of stroke arrays: [[{x, y}, ...], ...]
+    let currentStroke = null;
+    let isDrawing = false;
+
+    function populateWriteSelect() {
+      const list = DATA[currentCat];
+      if (writeIdx >= list.length) writeIdx = 0;
+      writeSelect.innerHTML = '';
+      list.forEach((item, idx) => {
+        const opt = document.createElement('option');
+        opt.value = idx;
+        opt.textContent = `${item.k} （${item.r}）`;
+        writeSelect.appendChild(opt);
+      });
+      writeSelect.value = writeIdx;
+      updateWriteHeader();
+      clearWriteStrokes();
+    }
+
+    function updateWriteHeader() {
+      const item = DATA[currentCat][writeIdx];
+      document.getElementById('writeCurrentLabel').textContent = `${item.k} (${item.r})`;
+      document.getElementById('writeStrokeTip').textContent = `筆畫要訣：${item.tip}`;
+    }
+
+    function resizeWriteCanvas() {
+      const rect = writeCanvas.getBoundingClientRect();
+      if (rect.width === 0) return;
+      const dpr = window.devicePixelRatio || 1;
+      writeCanvas.width = rect.width * dpr;
+      writeCanvas.height = rect.height * dpr;
+      writeCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      redrawWriteCanvas();
+    }
+
+    function redrawWriteCanvas() {
+      const rect = writeCanvas.getBoundingClientRect();
+      const w = rect.width || 440;
+      const h = rect.height || 440;
+
+      writeCtx.clearRect(0, 0, w, h);
+
+      // 1. 繪製田字格十字虛線與對角輔助線
+      writeCtx.save();
+      writeCtx.strokeStyle = '#cbd5e1';
+      writeCtx.lineWidth = 2;
+      writeCtx.setLineDash([10, 8]);
+
+      writeCtx.beginPath();
+      // 垂直中線
+      writeCtx.moveTo(w / 2, 0);
+      writeCtx.lineTo(w / 2, h);
+      // 水平中線
+      writeCtx.moveTo(0, h / 2);
+      writeCtx.lineTo(w, h / 2);
+      writeCtx.stroke();
+
+      // 淡色對角虛線
+      writeCtx.strokeStyle = '#e2e8f0';
+      writeCtx.beginPath();
+      writeCtx.moveTo(0, 0);
+      writeCtx.lineTo(w, h);
+      writeCtx.moveTo(w, 0);
+      writeCtx.lineTo(0, h);
+      writeCtx.stroke();
+      writeCtx.restore();
+
+      // 2. 繪製淡灰色標準日文平假名底字（非默寫模式時顯示）
+      if (showGuideChar) {
+        const item = DATA[currentCat][writeIdx];
+        writeCtx.save();
+        writeCtx.fillStyle = '#cbd5e1';
+        writeCtx.textAlign = 'center';
+        writeCtx.textBaseline = 'middle';
+        const fontSize = item.k.length > 1 ? Math.floor(w * 0.48) : Math.floor(w * 0.72);
+        writeCtx.font = `900 ${fontSize}px "Noto Sans JP", sans-serif`;
+        writeCtx.fillText(item.k, w / 2, h / 2 + fontSize * 0.04);
+        writeCtx.restore();
+      }
+
+      // 3. 繪製所有手寫筆跡
+      writeCtx.save();
+      writeCtx.strokeStyle = '#1e293b';
+      writeCtx.lineWidth = Math.max(12, Math.floor(w * 0.036));
+      writeCtx.lineCap = 'round';
+      writeCtx.lineJoin = 'round';
+
+      const allStrokes = currentStroke ? [...strokesHistory, currentStroke] : strokesHistory;
+      allStrokes.forEach(stroke => {
+        if (stroke.length === 0) return;
+        writeCtx.beginPath();
+        writeCtx.moveTo(stroke[0].x * w, stroke[0].y * h);
+        for (let i = 1; i < stroke.length; i++) {
+          writeCtx.lineTo(stroke[i].x * w, stroke[i].y * h);
+        }
+        // 單點擊點也能留下圓點
+        if (stroke.length === 1) {
+          writeCtx.lineTo(stroke[0].x * w + 0.1, stroke[0].y * h + 0.1);
+        }
+        writeCtx.stroke();
+      });
+      writeCtx.restore();
+    }
+
+    function clearWriteStrokes() {
+      strokesHistory = [];
+      currentStroke = null;
+      redrawWriteCanvas();
+    }
+
+    function getNormalizedPos(e) {
+      const rect = writeCanvas.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      return {
+        x: (clientX - rect.left) / rect.width,
+        y: (clientY - rect.top) / rect.height
+      };
+    }
+
+    function startStroke(e) {
+      if (e.cancelable) e.preventDefault();
+      isDrawing = true;
+      currentStroke = [getNormalizedPos(e)];
+      redrawWriteCanvas();
+    }
+
+    function moveStroke(e) {
+      if (!isDrawing) return;
+      if (e.cancelable) e.preventDefault();
+      currentStroke.push(getNormalizedPos(e));
+      redrawWriteCanvas();
+    }
+
+    function endStroke(e) {
+      if (!isDrawing) return;
+      if (e && e.cancelable) e.preventDefault();
+      isDrawing = false;
+      if (currentStroke && currentStroke.length > 0) {
+        strokesHistory.push(currentStroke);
+      }
+      currentStroke = null;
+      redrawWriteCanvas();
+    }
+
+    writeCanvas.addEventListener('mousedown', startStroke);
+    writeCanvas.addEventListener('mousemove', moveStroke);
+    window.addEventListener('mouseup', endStroke);
+
+    writeCanvas.addEventListener('touchstart', startStroke, { passive: false });
+    writeCanvas.addEventListener('touchmove', moveStroke, { passive: false });
+    writeCanvas.addEventListener('touchend', endStroke, { passive: false });
+    window.addEventListener('resize', () => {
+      if (document.getElementById('panel-write').classList.contains('active')) {
+        resizeWriteCanvas();
+      }
+    });
+
+    writeSelect.onchange = () => {
+      writeIdx = parseInt(writeSelect.value, 10) || 0;
+      updateWriteHeader();
+      clearWriteStrokes();
+      speak(DATA[currentCat][writeIdx].k);
+    };
+
+    document.getElementById('toggleGuideBtn').onclick = (e) => {
+      showGuideChar = !showGuideChar;
+      e.target.textContent = showGuideChar ? '👁️ 隱藏底字（默寫測試）' : '👁️ 顯示描紅底字';
+      e.target.classList.toggle('active', showGuideChar);
+      redrawWriteCanvas();
+    };
+
+    document.getElementById('writeUndoBtn').onclick = () => {
+      strokesHistory.pop();
+      redrawWriteCanvas();
+    };
+
+    document.getElementById('writeClearBtn').onclick = clearWriteStrokes;
+
+    document.getElementById('writeSpeakBtn').onclick = () => {
+      speak(DATA[currentCat][writeIdx].k);
+    };
+
+    document.getElementById('writePrevBtn').onclick = () => {
+      const len = DATA[currentCat].length;
+      writeIdx = (writeIdx - 1 + len) % len;
+      writeSelect.value = writeIdx;
+      updateWriteHeader();
+      clearWriteStrokes();
+      speak(DATA[currentCat][writeIdx].k);
+    };
+
+    document.getElementById('writeNextBtn').onclick = () => {
+      const len = DATA[currentCat].length;
+      writeIdx = (writeIdx + 1) % len;
+      writeSelect.value = writeIdx;
+      updateWriteHeader();
+      clearWriteStrokes();
+      speak(DATA[currentCat][writeIdx].k);
+    };
+
+    // ==========================================
+    // 6. 模式三：聽音辨字測驗
+    // ==========================================
+    let qzAnswer = null;
+    let qzScore = 0;
+
+    function initQuiz() {
+      const pool = shuffle(DATA[currentCat]).slice(0, 4);
+      qzAnswer = pool[0];
+      const opts = shuffle(pool);
+      const box = document.getElementById('qzOptions');
+      box.innerHTML = '';
+      opts.forEach(item => {
+        const b = document.createElement('button');
+        b.className = 'quiz-opt';
+        b.textContent = item.k;
+        b.onclick = () => {
+          if (item.k === qzAnswer.k) {
+            b.classList.add('correct');
+            qzScore++;
+            document.getElementById('qzScore').textContent = qzScore;
+            setTimeout(initQuiz, 650);
+          } else {
+            b.classList.add('wrong');
+            mastered.delete(qzAnswer.k);
+            saveMastered();
+          }
+        };
+        box.appendChild(b);
+      });
+      speak(qzAnswer.k);
+    }
+
+    document.getElementById('qzReplay').onclick = () => {
+      if (qzAnswer) speak(qzAnswer.k);
+    };
+
+    // ==========================================
+    // 7. 模式四：50音打地鼠
+    // ==========================================
+    let mlTimer = null;
+    let mlScore = 0;
+    let mlTimeLeft = 60;
+    let mlTarget = null;
+
+    function resetMoleIdle() {
+      clearInterval(mlTimer);
+      mlTimer = null;
+      document.getElementById('mlTime').textContent = '60';
+      document.getElementById('mlScore').textContent = '0';
+      document.getElementById('mlTarget').textContent = '--';
+      document.getElementById('mlBanner').style.display = 'none';
+      const grid = document.getElementById('mlGrid');
+      grid.innerHTML = '';
+      for (let i = 0; i < 9; i++) {
+        const d = document.createElement('div');
+        d.className = 'mole-hole';
+        grid.appendChild(d);
+      }
+    }
+
+    document.getElementById('mlStart').onclick = () => {
+      clearInterval(mlTimer);
+      mlScore = 0;
+      mlTimeLeft = 60;
+      document.getElementById('mlScore').textContent = 0;
+      document.getElementById('mlTime').textContent = 60;
+      document.getElementById('mlBanner').style.display = 'none';
+      nextMole();
+      mlTimer = setInterval(() => {
+        mlTimeLeft--;
+        document.getElementById('mlTime').textContent = mlTimeLeft;
+        if (mlTimeLeft <= 0) {
+          clearInterval(mlTimer);
+          mlTimer = null;
+          const banner = document.getElementById('mlBanner');
+          banner.textContent = `🏁 時間到！本次打地鼠總得分：${mlScore} 分！`;
+          banner.style.display = 'block';
+        }
+      }, 1000);
+    };
+
+    function nextMole() {
+      const pool = shuffle(DATA[currentCat]).slice(0, 5);
+      mlTarget = pool[0];
+      document.getElementById('mlTarget').textContent = mlTarget.r;
+      speak(mlTarget.k);
+      const slots = Array(9).fill(null);
+      pool.forEach((item, i) => {
+        slots[i] = item;
+      });
+      const mixed = shuffle(slots);
+      const grid = document.getElementById('mlGrid');
+      grid.innerHTML = '';
+      mixed.forEach(item => {
+        const d = document.createElement('div');
+        d.className = 'mole-hole' + (item ? ' up' : '');
+        d.textContent = item ? item.k : '';
+        d.onclick = () => {
+          if (item && item.k === mlTarget.k && mlTimeLeft > 0 && mlTimer) {
+            mlScore += 10;
+            document.getElementById('mlScore').textContent = mlScore;
+            nextMole();
+          }
+        };
+        grid.appendChild(d);
+      });
+    }
+
+    // ==========================================
+    // 8. 模式五：假名羅馬配對
+    // ==========================================
+    let mtSelected = [];
+    let mtMatched = 0;
+
+    function initMatch() {
+      mtSelected = [];
+      mtMatched = 0;
+      document.getElementById('mtPairs').textContent = '0 / 6';
+      document.getElementById('mtBanner').style.display = 'none';
+
+      const pick = shuffle(DATA[currentCat]).slice(0, 6);
+      const cards = shuffle([
+        ...pick.map(x => ({ id: x.k, text: x.k, kana: x.k })),
+        ...pick.map(x => ({ id: x.k, text: x.r, kana: x.k }))
+      ]);
+
+      const grid = document.getElementById('mtGrid');
+      grid.innerHTML = '';
+      cards.forEach(c => {
+        const el = document.createElement('div');
+        el.className = 'match-card';
+        el.textContent = c.text;
+        el.onclick = () => {
+          if (el.classList.contains('matched') || mtSelected.some(s => s.el === el) || mtSelected.length >= 2) return;
+          speak(c.kana);
+          el.classList.add('selected');
+          mtSelected.push({ el, id: c.id });
+
+          if (mtSelected.length === 2) {
+            const [a, b] = mtSelected;
+            if (a.id === b.id) {
+              a.el.classList.remove('selected');
+              b.el.classList.remove('selected');
+              a.el.classList.add('matched');
+              b.el.classList.add('matched');
+              mtMatched++;
+              document.getElementById('mtPairs').textContent = `${mtMatched} / 6`;
+              mtSelected = [];
+              if (mtMatched === 6) {
+                document.getElementById('mtBanner').style.display = 'block';
+              }
+            } else {
+              setTimeout(() => {
+                a.el.classList.remove('selected');
+                b.el.classList.remove('selected');
+                mtSelected = [];
+              }, 450);
+            }
+          }
+        };
+        grid.appendChild(el);
+      });
+    }
+
+    document.getElementById('mtReset').onclick = initMatch;
+
+    // ==========================================
+    // 9. 模式六：50音大富翁
+    // ==========================================
+    let mpPos = 0;
+    let mpStars = 0;
+
+    function renderBoard() {
+      const board = document.getElementById('mpBoard');
+      board.innerHTML = '';
+      for (let i = 0; i < 12; i++) {
+        const cell = document.createElement('div');
+        cell.className = 'board-cell' + (i === mpPos ? ' here' : '');
+        const label = i === 0 ? '🏁 起點' : (i % 4 === 0 ? '⭐ 幸運格' : `第 ${i + 1} 格`);
+        cell.innerHTML = i === mpPos ? `<div>🚀</div><div>${label}</div>` : `<div>${label}</div>`;
+        board.appendChild(cell);
+      }
+    }
+
+    document.getElementById('mpRoll').onclick = () => {
+      const step = Math.floor(Math.random() * 4) + 1;
+      mpPos = (mpPos + step) % 12;
+      document.getElementById('mpPos').textContent = mpPos + 1;
+      renderBoard();
+
+      const isLucky = mpPos !== 0 && mpPos % 4 === 0;
+      const bonus = isLucky ? 3 : 2;
+      const pool = shuffle(DATA[currentCat]).slice(0, 4);
+      const ans = pool[0];
+      speak(ans.k);
+
+      const banner = document.getElementById('mpBanner');
+      banner.style.display = 'none';
+
+      const box = document.getElementById('mpQuizBox');
+      box.style.display = 'block';
+      document.getElementById('mpPrompt').textContent =
+        `🎲 前進 ${step} 步${isLucky ? '（踩中幸運星格！）' : ''}！請選出「${ans.k}」的羅馬音（答對 +${bonus} ⭐）：`;
+
+      const choices = document.getElementById('mpChoices');
+      choices.innerHTML = '';
+      shuffle(pool).forEach(opt => {
+        const b = document.createElement('button');
+        b.className = 'quiz-opt';
+        b.textContent = opt.r;
+        b.onclick = () => {
+          if (opt.k === ans.k) {
+            mpStars += bonus;
+            document.getElementById('mpStars').textContent = mpStars;
+            box.style.display = 'none';
+            banner.textContent = `⭕ 答對了！獲得 ${bonus} 顆星星！請繼續擲骰子前進。`;
+            banner.classList.remove('danger');
+            banner.style.display = 'block';
+          } else {
+            b.classList.add('wrong');
+            mastered.delete(ans.k);
+            saveMastered();
+          }
+        };
+        choices.appendChild(b);
+      });
+    };
+
+    // ==========================================
+    // 10. 模式七：假名流星雨防衛戰
+    // ==========================================
+    let meteorTimer = null;
+    let meteorItem = null;
+    let meteorY = 0;
+    let mtLives = 3;
+    let mtScore = 0;
+
+    function resetMeteorIdle() {
+      clearInterval(meteorTimer);
+      meteorTimer = null;
+      mtLives = 3;
+      mtScore = 0;
+      document.getElementById('mtLives').textContent = '❤️❤️❤️';
+      document.getElementById('mtLevel').textContent = '1';
+      document.getElementById('mtScore').textContent = '0';
+      document.getElementById('meteorBanner').style.display = 'none';
+      const sky = document.getElementById('skyBox');
+      sky.innerHTML = '<div class="defense-line"></div>';
+      document.getElementById('cannonRow').innerHTML = '';
+    }
+
+    document.getElementById('mtStart').onclick = () => {
+      clearInterval(meteorTimer);
+      mtLives = 3;
+      mtScore = 0;
+      document.getElementById('mtLives').textContent = '❤️❤️❤️';
+      document.getElementById('mtLevel').textContent = '1';
+      document.getElementById('mtScore').textContent = '0';
+      document.getElementById('meteorBanner').style.display = 'none';
+      spawnMeteor();
+    };
+
+    function spawnMeteor() {
+      clearInterval(meteorTimer);
+      const sky = document.getElementById('skyBox');
+      sky.innerHTML = '<div class="defense-line"></div>';
+
+      const pool = shuffle(DATA[currentCat]).slice(0, 4);
+      meteorItem = pool[0];
+      meteorY = 12;
+      speak(meteorItem.k);
+
+      const m = document.createElement('div');
+      m.className = 'meteor';
+      m.textContent = meteorItem.k;
+      m.style.left = `${22 + Math.random() * 56}%`;
+      m.style.top = `${meteorY}px`;
+      m.onclick = () => speak(meteorItem.k);
+      sky.appendChild(m);
+
+      const row = document.getElementById('cannonRow');
+      row.innerHTML = '';
+      shuffle(pool).forEach(opt => {
+        const b = document.createElement('button');
+        b.className = 'cannon-btn';
+        b.textContent = opt.r;
+        b.onclick = () => {
+          if (opt.k === meteorItem.k && mtLives > 0) {
+            mtScore += 10;
+            const level = Math.min(10, 1 + Math.floor(mtScore / 50));
+            document.getElementById('mtScore').textContent = mtScore;
+            document.getElementById('mtLevel').textContent = level;
+            spawnMeteor();
+          }
+        };
+        row.appendChild(b);
+      });
+
+      const level = Math.min(10, 1 + Math.floor(mtScore / 50));
+      const speedStep = 4.5 + (level - 1) * 1.1;
+
+      meteorTimer = setInterval(() => {
+        meteorY += speedStep;
+        m.style.top = `${meteorY}px`;
+        if (meteorY > 290) {
+          clearInterval(meteorTimer);
+          meteorTimer = null;
+          mtLives--;
+          mastered.delete(meteorItem.k);
+          saveMastered();
+          document.getElementById('mtLives').textContent = mtLives > 0 ? '❤️'.repeat(mtLives) : '💔';
+
+          if (mtLives <= 0) {
+            const banner = document.getElementById('meteorBanner');
+            banner.textContent = `💥 防線突破！總分 ${mtScore} 分（漏接假名已自動加入「未熟記」清單）`;
+            banner.style.display = 'block';
+          } else {
+            spawnMeteor();
+          }
+        }
+      }, 85);
+    }
+
+    // 初始啟動
+    rebuildFc();
+    populateWriteSelect();
+  </script>
+</body>
+</html>
